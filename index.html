@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Love 💖</title>
+
+<style>
+
+/* =========================
+   ULTRA ROMANTIC STYLE
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(135deg,#120018,#2d003f,#4b004f,#190022);
+
+    position:relative;
+}
+
+/* background glow */
+body::before{
+    content:"";
+    position:absolute;
+    width:700px;
+    height:700px;
+
+    background:radial-gradient(circle,
+    rgba(255,105,180,0.35),
+    transparent 70%);
+
+    animation:pulseGlow 6s infinite alternate;
+
+    z-index:0;
+}
+
+@keyframes pulseGlow{
+    0%{
+        transform:scale(1);
+        opacity:0.5;
+    }
+
+    100%{
+        transform:scale(1.4);
+        opacity:1;
+    }
+}
+
+/* étoiles */
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+
+    animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{
+        opacity:0.2;
+        transform:scale(1);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.8);
+    }
+}
+
+/* coeur flottant */
+.heart{
+    position:absolute;
+    bottom:-50px;
+
+    color:#ff80bf;
+
+    animation:floatUp linear forwards;
+
+    opacity:0.8;
+
+    z-index:1;
+}
+
+@keyframes floatUp{
+
+    0%{
+        transform:
+        translateY(0)
+        scale(0.5)
+        rotate(0deg);
+
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:
+        translateY(-120vh)
+        scale(1.5)
+        rotate(360deg);
+
+        opacity:0;
+    }
+}
+
+/* titre */
+.neon-title{
+
+    position:relative;
+    z-index:5;
+
+    font-size:4rem;
+    text-align:center;
+
+    color:white;
+
+    margin-bottom:70px;
+
+    letter-spacing:4px;
+
+    text-shadow:
+    0 0 10px #ff99cc,
+    0 0 25px #ff66b2,
+    0 0 50px #ff3399,
+    0 0 90px #ff0080;
+
+    animation:titleBeat 2s infinite;
+}
+
+@keyframes titleBeat{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.07);
+    }
+}
+
+/* container paroles */
+#dynamic-lyrics{
+
+    position:relative;
+
+    width:100%;
+    height:160px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:5;
+}
+
+/* paroles */
+.lyric-line{
+
+    position:absolute;
+
+    width:90%;
+
+    text-align:center;
+
+    font-size:3rem;
+    font-weight:700;
+
+    color:#fff;
+
+    opacity:0;
+
+    transform:
+    translateY(40px)
+    scale(0.8);
+
+    transition:all 0.8s ease;
+
+    text-shadow:
+    0 0 10px #ff99cc,
+    0 0 20px #ff66cc,
+    0 0 40px #ff33aa,
+    0 0 70px #ff0080;
+}
+
+.lyric-line.active{
+
+    opacity:1;
+
+    transform:
+    translateY(0)
+    scale(1);
+}
+
+.lyric-line.exit{
+
+    opacity:0;
+
+    transform:
+    translateY(-60px)
+    scale(1.3);
+}
+
+/* bouton */
+#start-btn{
+
+    position:absolute;
+    top:25px;
+
+    padding:16px 35px;
+
+    border:none;
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+    font-weight:bold;
+
+    color:white;
+
+    background:
+    linear-gradient(45deg,
+    #ff4da6,
+    #ff80bf,
+    #ff1a8c);
+
+    box-shadow:
+    0 0 15px rgba(255,105,180,0.7),
+    0 0 35px rgba(255,105,180,0.5);
+
+    transition:0.4s;
+
+    z-index:10;
+}
+
+#start-btn:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:
+    0 0 20px rgba(255,105,180,1),
+    0 0 50px rgba(255,105,180,0.8);
+}
+
+/* timer */
+#timer-display{
+
+    position:absolute;
+
+    top:20px;
+    left:20px;
+
+    color:rgba(255,255,255,0.6);
+
+    font-family:monospace;
+
+    z-index:10;
+}
+
+/* signature */
+#signature{
+
+    position:absolute;
+
+    bottom:15px;
+    right:15px;
+
+    color:rgba(255,255,255,0.8);
+
+    font-size:1rem;
+
+    z-index:10;
+
+    text-shadow:0 0 10px pink;
+}
+
+/* mobile */
+@media(max-width:700px){
+
+    .neon-title{
+
+        font-size:2.2rem;
+
+        padding:0 10px;
+    }
+
+    .lyric-line{
+
+        font-size:1.8rem;
+    }
+
+    #start-btn{
+
+        top:50%;
+        left:50%;
+
+        transform:translate(-50%,-50%);
+
+        width:80%;
+    }
+
+    #start-btn:hover{
+
+        transform:
+        translate(-50%,-50%)
+        scale(1.05);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- étoiles -->
+<div class="stars" id="stars"></div>
+
+<div id="timer-display">0.0s</div>
+
+<button id="start-btn">
+💖 Commencer l'amour 💖
+</button>
+
+<h1 class="neon-title">
+💞 AJI NTSSAM7O 💞
+</h1>
+
+<div id="dynamic-lyrics"></div>
+
+<div id="signature">
+✨ Made with Love ✨
+</div>
+
+<audio id="musique-bombom"
+src="Bombom (mp3cut.net).mp3"
+preload="auto"></audio>
+
+<script>
+
+/* =========================
+   PAROLES
+========================= */
+
+const parolesData = [
+
+{ time:0.0, text:"💥 BOM BOM BOM 💥" },
+
+{ time:1.8, text:"Menek majani noum 😔" },
+
+{ time:3.6, text:"Aji 3ndi ntssamho 🥺💖" },
+
+{ time:5.4, text:"OYA K7let l3youn 😍" },
+
+{ time:7.2, text:"💞 Nti omri kaml 💞" },
+
+{ time:9.0, text:"Nti tfaji lhmoooom 💘" },
+
+{ time:10.8, text:"3lach bghina ntkhasmo 😢" },
+
+{ time:12.6, text:"Glbi mnk m7roum 💔" },
+
+{ time:14.5, text:"💖 Kanbghik بزاف 💖" }
+
+];
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const lyricsContainer =
+document.getElementById('dynamic-lyrics');
+
+const timerDisplay =
+document.getElementById('timer-display');
+
+const startBtn =
+document.getElementById('start-btn');
+
+const musique =
+document.getElementById('musique-bombom');
+
+let animationInterval;
+let currentIndex = -1;
+
+/* =========================
+   UPDATE LYRICS
+========================= */
+
+function updateLyrics(){
+
+    const elapsedTime =
+    musique.currentTime;
+
+    timerDisplay.innerText =
+    elapsedTime.toFixed(1) + "s";
+
+    let nextIndex = -1;
+
+    for(let i=0;i<parolesData.length;i++){
+
+        if(elapsedTime >= parolesData[i].time){
+
+            nextIndex = i;
+
+        }else{
+
+            break;
+        }
+    }
+
+    if(nextIndex !== currentIndex
+    && nextIndex !== -1){
+
+        const currentElement =
+        document.querySelector(
+        '.lyric-line.active');
+
+        if(currentElement){
+
+            currentElement.classList.remove(
+            'active');
+
+            currentElement.classList.add(
+            'exit');
+
+            setTimeout(()=>{
+
+                currentElement.remove();
+
+            },800);
+        }
+
+        currentIndex = nextIndex;
+
+        const newElement =
+        document.createElement('div');
+
+        newElement.className =
+        'lyric-line';
+
+        newElement.innerHTML =
+        parolesData[currentIndex].text;
+
+        lyricsContainer.appendChild(
+        newElement);
+
+        void newElement.offsetWidth;
+
+        newElement.classList.add(
+        'active');
+    }
+}
+
+/* =========================
+   START MUSIC
+========================= */
+
+startBtn.addEventListener('click',()=>{
+
+    musique.currentTime = 0;
+
+    musique.play();
+
+    startBtn.style.display = 'none';
+
+    currentIndex = -1;
+
+    lyricsContainer.innerHTML = '';
+
+    if(animationInterval)
+    clearInterval(animationInterval);
+
+    animationInterval =
+    setInterval(updateLyrics,50);
+
+});
+
+/* =========================
+   END MUSIC
+========================= */
+
+musique.addEventListener('ended',()=>{
+
+    clearInterval(animationInterval);
+
+    startBtn.style.display = 'block';
+
+    startBtn.innerHTML =
+    "💖 Rejouer 💖";
+
+    timerDisplay.innerText = "0.0s";
+});
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+function createHeart(){
+
+    const heart =
+    document.createElement('div');
+
+    heart.classList.add('heart');
+
+    heart.innerHTML =
+    ["💖","💕","💞","💘","❤️"]
+    [Math.floor(Math.random()*5)];
+
+    heart.style.left =
+    Math.random()*100 + "vw";
+
+    heart.style.fontSize =
+    (20 + Math.random()*30) + "px";
+
+    heart.style.animationDuration =
+    (5 + Math.random()*5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+    },10000);
+}
+
+setInterval(createHeart,400);
+
+/* =========================
+   STARS
+========================= */
+
+const starsContainer =
+document.getElementById('stars');
+
+for(let i=0;i<120;i++){
+
+    const star =
+    document.createElement('div');
+
+    star.classList.add('star');
+
+    star.style.left =
+    Math.random()*100 + "%";
+
+    star.style.top =
+    Math.random()*100 + "%";
+
+    star.style.animationDelay =
+    Math.random()*3 + "s";
+
+    starsContainer.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
